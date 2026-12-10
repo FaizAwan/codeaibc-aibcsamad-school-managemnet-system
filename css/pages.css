@@ -1,0 +1,72 @@
+/* ==========================================================
+   Page-specific styles: home, forms, profile, admissions
+   ========================================================== */
+
+.feature-card h3 { margin-bottom: 6px; }
+.feature-card p { color: var(--color-text-muted); font-size: .93rem; margin: 0; }
+
+.stat-band-item { text-align: center; }
+.stat-band-item .num { font-family: var(--font-display); font-size: 2.2rem; font-weight: 800; color: var(--color-primary); }
+.stat-band-item .lbl { color: var(--color-text-muted); font-size: .9rem; }
+
+.timeline { position: relative; padding-left: 26px; }
+.timeline::before { content: ""; position: absolute; left: 7px; top: 4px; bottom: 4px; width: 2px; background: var(--color-border); }
+.timeline-item { position: relative; margin-bottom: var(--space-5); }
+.timeline-item::before {
+  content: ""; position: absolute; left: -24px; top: 4px; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--color-surface); border: 3px solid var(--color-primary);
+}
+.timeline-item h4 { margin: 0 0 2px; font-size: 1rem; }
+
+.teacher-card { text-align: center; }
+.teacher-card .avatar { margin: 0 auto var(--space-4); width: 84px; height: 84px; font-size: 1.5rem; }
+.teacher-card small { color: var(--color-primary); font-weight: 600; }
+
+.news-card .news-date { font-size: .8rem; color: var(--color-text-muted); }
+.news-card h3 { margin: 6px 0; }
+.news-card p { color: var(--color-text-muted); font-size: .92rem; }
+
+.faq details { border-bottom: 1px solid var(--color-border); padding: 16px 0; }
+.faq summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; }
+.faq summary::after { content: "+"; color: var(--color-primary); font-size: 1.3rem; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { color: var(--color-text-muted); margin-top: 10px; }
+
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+.gallery-item {
+  height: 200px; border-radius: var(--radius-md); display: flex; align-items: flex-end; padding: 14px;
+  color: #fff; font-weight: 600; background-size: cover; position: relative; overflow: hidden;
+  transition: transform var(--transition);
+}
+.gallery-item:hover { transform: scale(1.02); }
+.gallery-item::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(15,23,42,.75)); }
+.gallery-item span { position: relative; z-index: 1; }
+
+.contact-info-item { display: flex; gap: 14px; margin-bottom: var(--space-5); }
+.contact-info-item .feature-icon { margin: 0; flex-shrink: 0; }
+
+.form-section-title { font-size: .95rem; color: var(--color-primary); margin: var(--space-5) 0 var(--space-3); padding-bottom: 6px; border-bottom: 1px solid var(--color-border); }
+
+.progress-steps { display: flex; gap: 8px; margin-bottom: var(--space-6); flex-wrap: wrap; }
+.progress-step { flex: 1; min-width: 110px; text-align: center; font-size: .8rem; font-weight: 600; color: var(--color-text-muted); }
+.progress-step .dot { width: 30px; height: 30px; border-radius: 50%; margin: 0 auto 6px; display: grid; place-items: center; background: var(--color-surface-2); border: 2px solid var(--color-border); }
+.progress-step.done .dot, .progress-step.active .dot { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+.progress-step.active { color: var(--color-primary); }
+
+.profile-header { display: flex; gap: var(--space-5); align-items: center; flex-wrap: wrap; }
+.profile-header h2 { margin: 0; }
+.kv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4) var(--space-6); }
+.kv-grid dt { font-size: .8rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: .04em; }
+.kv-grid dd { margin: 2px 0 0; font-weight: 600; }
+
+.theme-toggle { font-size: 1.05rem; }
+
+.chip-select { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.setting-row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); padding: 14px 0; border-bottom: 1px solid var(--color-border); }
+.setting-row:last-child { border-bottom: none; }
+
+@media (max-width: 640px) {
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .kv-grid { grid-template-columns: 1fr; }
+}
