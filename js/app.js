@@ -1,9 +1,19 @@
 /* ==========================================================
-   Brightfield Academy - single-file app bootstrap.
+   Brightfield Academy - app bootstrap.
    Hash routing, demo auth (localStorage), public site and
-   dashboard shell. No imports: every module lives in this file
-   so the project works by opening index.html.
+   dashboard shell. Extra public pages live in
+   js/pages/public-pages.js.
    ========================================================== */
+
+import {
+  AboutPage,
+  PrincipalPage,
+  FacilitiesPage,
+  EventsPage,
+  GalleryPage,
+  TeachersPage,
+  FaqPage,
+} from './pages/public-pages.js';
 
 /* ---------- Helpers ---------- */
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -195,33 +205,14 @@ const PublicPages = {
       el.querySelector('#cta-apply').addEventListener('click', () => navigate('admissions'));
     },
   },
-  about: simplePage('About us', 'Our story', 'Founded in 1999, Brightfield Academy has grown into a community of learners, families and educators committed to whole-child development.'),
-  principal: simplePage('Principal\'s message', 'Leadership', 'Our mission is to help every student discover their strengths and act with courage and kindness.'),
+  about: AboutPage,
+  principal: PrincipalPage,
   programs: simplePage('Programs', 'Curriculum', 'From early years to senior secondary, our programs combine core subjects with arts, technology and physical education.'),
-  facilities: simplePage('Facilities', 'Campus', 'Science labs, a library, sports fields, music studios and a modern makerspace.'),
-  events: simplePage('Events', 'Calendar', 'Open days, concerts, science fairs and sports tournaments throughout the year.'),
-  faq: simplePage('Frequently asked questions', 'Help', 'Find answers about admissions, fees, transport and school life.'),
-  gallery: {
-    title: 'Gallery',
-    render(el) {
-      el.innerHTML = `<section class="page-hero"><div class="container"><h1>Gallery</h1><p>Moments from life at Brightfield.</p></div></section>
-        <section class="container section"><div class="gallery">
-          ${['Science fair', 'Sports day', 'Music recital', 'Art studio', 'Graduation', 'Library'].map((t) => `<div class="gallery-item" style="background:var(--gradient-primary)"><span>${t}</span></div>`).join('')}
-        </div></section>`;
-    },
-  },
-  teachers: {
-    title: 'Teachers',
-    render(el) {
-      el.innerHTML = `<section class="page-hero"><div class="container"><h1>Our teachers</h1><p>Experienced educators who care deeply about every learner.</p></div></section>
-        <section class="container section page-body"><div class="grid grid-3">
-          ${['David Mensah|Mathematics', 'Priya Shah|Science', 'Tom Walsh|English', 'Aiko Sato|Arts'].map((x) => {
-            const [n, s] = x.split('|');
-            return `<div class="card teacher-card"><div class="avatar">${initials(n)}</div><h3>${n}</h3><small>${s}</small></div>`;
-          }).join('')}
-        </div></section>`;
-    },
-  },
+  facilities: FacilitiesPage,
+  events: EventsPage,
+  faq: FaqPage,
+  gallery: GalleryPage,
+  teachers: TeachersPage,
   news: {
     title: 'News',
     render(el) {
@@ -578,7 +569,7 @@ const SettingsPage = {
       </div>`;
     el.querySelector('#dark-toggle').addEventListener('click', () => {
       toggleTheme();
-      this.render(el);
+      SettingsPage.render(el);
     });
     el.querySelector('#notify').addEventListener('click', (e) => {
       e.currentTarget.textContent = e.currentTarget.textContent === 'Enabled' ? 'Disabled' : 'Enabled';
