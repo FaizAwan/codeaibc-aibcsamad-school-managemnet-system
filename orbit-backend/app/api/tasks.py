@@ -2,7 +2,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from typing import List, Optional
-from datetime import datetime
+from datetime import datetime, timezone
 
 from app.core.database import get_db
 from app.api.deps import get_current_user
@@ -69,7 +69,6 @@ def update_task(
     for field, value in task_in.model_dump(exclude_unset=True).items():
         setattr(task, field, value)
     if task_in.status == "done" and task.status != "done":
-        from datetime import datetime, timezone
         task.completed_at = datetime.now(timezone.utc)
     db.commit()
     db.refresh(task)

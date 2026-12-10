@@ -1,8 +1,8 @@
 """AI assistant endpoints with modular provider architecture."""
-import os, json
+import os
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
 
 from app.core.config import settings
 from app.api.deps import get_current_user
