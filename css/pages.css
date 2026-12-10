@@ -1,5 +1,6 @@
 /* ==========================================================
-   Page-specific styles: home, forms, profile, admissions
+   Page-specific styles: home, forms, profile, admissions,
+   events, gallery filters and facilities
    ========================================================== */
 
 .feature-card h3 { margin-bottom: 6px; }
@@ -16,7 +17,7 @@
   content: ""; position: absolute; left: -24px; top: 4px; width: 14px; height: 14px; border-radius: 50%;
   background: var(--color-surface); border: 3px solid var(--color-primary);
 }
-.timeline-item h4 { margin: 0 0 2px; font-size: 1rem; }
+.timeline-item h4 { margin: 6px 0 2px; font-size: 1rem; }
 
 .teacher-card { text-align: center; }
 .teacher-card .avatar { margin: 0 auto var(--space-4); width: 84px; height: 84px; font-size: 1.5rem; }
@@ -35,7 +36,7 @@
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
 .gallery-item {
   height: 200px; border-radius: var(--radius-md); display: flex; align-items: flex-end; padding: 14px;
-  color: #fff; font-weight: 600; background-size: cover; position: relative; overflow: hidden;
+  color: #fff; font-weight: 600; background: var(--gradient-primary); background-size: cover; position: relative; overflow: hidden;
   transition: transform var(--transition);
 }
 .gallery-item:hover { transform: scale(1.02); }
@@ -66,7 +67,21 @@
 .setting-row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); padding: 14px 0; border-bottom: 1px solid var(--color-border); }
 .setting-row:last-child { border-bottom: none; }
 
+/* Events list */
+.events-stack { display: flex; flex-direction: column; gap: var(--space-3); }
+.list-event { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-5); }
+.event-date {
+  min-width: 64px; text-align: center; padding: 8px 10px; border-radius: var(--radius-md);
+  background: var(--color-primary-100); color: var(--color-primary);
+}
+.event-date strong { display: block; font-family: var(--font-display); font-size: 1.4rem; line-height: 1; }
+.event-date span { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+.event-body { flex: 1; min-width: 0; }
+.event-body h3 { margin: 0 0 2px; font-size: 1.05rem; }
+.event-body p { margin: 0; font-size: .9rem; }
+
 @media (max-width: 640px) {
   .gallery { grid-template-columns: 1fr 1fr; }
   .kv-grid { grid-template-columns: 1fr; }
+  .list-event { flex-wrap: wrap; }
 }
