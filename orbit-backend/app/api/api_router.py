@@ -1,7 +1,7 @@
 """Main API router assembling all module routers."""
 from fastapi import APIRouter
 
-from app.api import auth, users, tasks, events, habits, goals, notes, documents, journal, projects, notifications, focus, time_entries, dashboard, admin
+from app.api import auth, users, tasks, events, habits, goals, notes, documents, journal, projects, notifications, focus, time_entries, dashboard, admin, ai
 
 api_router = APIRouter()
 
@@ -20,3 +20,4 @@ api_router.include_router(focus.router, prefix="/focus", tags=["focus"])
 api_router.include_router(time_entries.router, prefix="/time-entries", tags=["time-entries"])
 api_router.include_router(dashboard.router, prefix="/dashboard", tags=["dashboard"])
 api_router.include_router(admin.router, prefix="/admin", tags=["admin"])
+api_router.include_router(ai.router, prefix="/ai", tags=["ai"])
